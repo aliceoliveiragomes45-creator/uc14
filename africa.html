@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLIMAPP</title>
+   <link rel="stylesheet" href="styleafrica.css">
+<script src="https://cdn.jsdelivr.net/npm/image-map-resizer@1.0.10/js/imageMapResizer.min.js"></script>
+
+<script>
+    window.onload = function () {
+        imageMapResize();
+    };
+</script>
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <h1>CLIMAPP</h1>
+            <p>Monitoramento Climático e jornalístico</p>
+        </div>
+        <nav class="menu">
+            <h3>MAPAS</h3>
+            <a href="brasil.html"> 
+                BR Brasil
+</a>
+            <a href="austria.html">
+                 Austria
+            </a>
+            <a href="canada.html">
+                CA Canada
+            </a>
+            <a href="eua.html">
+                EUA Estados Unidos
+            </a>
+            <a href="japao.html">
+                JP Japão
+            </a>
+            <a href="africa.html">
+                Africa
+            </a>
+        </nav>
+    </aside>
+
+    <main class="container">
+        <header class="hero">
+            <div class="hero-text">
+                <span class="tag">
+                    CLIMA - POLÍTICA
+                </span>
+                <h2>
+                    Mapa da Africa
+                </h2>
+            </div>
+        </header>
+        <section class="mapa-card">
+            <div class="mapa-header">
+                <h3>Mapa Interativo</h3>
+                <span>Selecione um estado</span>
+            </div>
+            <div class="mapa-wrapper">
+                <img
+                src="africa.svg"
+                alt="Mapa da Africa"
+                usemap="#nigeria"
+                class="mapa"
+                >
+            </div>
+            <map name="nigeria">
+        <area shape="poly" coords="324,601,340,570,360,571,378,580,407,583,475,572,486,598,436,685,421,681,407,687,393,712,353,721,342,686,306,681,324,621,331,590" 
+        href="#" 
+        alt="Estado Da Nigeria"
+        id="abrirNigeria"/>
+
+         <area shape="poly" coords="392,795,403,770,431,770,436,753,451,760,453,770,467,771,468,786,473,805,468,822,449,813,433,821,438,837,427,840,403,812,392,793"
+        href="#" 
+        alt="Estado de Gabon"
+        id="abrirGabon"/>
+
+         <area shape="poly" coords="229,629,227,708,286,687,266,603,224,608"
+        href="#" 
+        alt="Estado De Ghana"
+        id="abrirGhana"/>
+
+         <area shape="poly" coords="47,517,30,539,43,560,36,575,113,584,104,537,51,514"
+        href="#" 
+        alt="Estado Do Senegal"
+        id="abrirSenegal"/>
+     
+ </map>
+        </section>
+    </main>
+
+
+        <dialog id="nigeriamodal" class="modal">
+            <h2>Estado da Nigeria</h2>
+            <p>Nigéria</p>
+            <p>Clima: Tropical, variando entre úmido no sul e semiárido no norte.</p>
+            <p>População: Aproximadamente 230 milhões de habitantes.</p>
+            <p>Altitude: Média de 380 metros.</p>
+            <p>Vegetação predominante: Savanas, florestas tropicais e manguezais.</p>
+        <button id="fecharNigeria">Fechar</button>
+        </dialog>
+
+        <dialog id="gabonmodal" class="modal">
+        <h2>Gabon</h2>
+        <p>Gabão</p>
+        <p>Clima: Equatorial quente e úmido.</p>
+        <p>População: Cerca de 2,5 milhões de habitantes.</p>
+        <p>Altitude: Média de 377 metros.</p>
+        <p>Vegetação predominante: Floresta equatorial densa.</p>
+        <button id="fecharGabon">Fechar</button>
+    </dialog>
+
+    <dialog id="ghanamodal" class="modal">
+        <h2>Ghana</h2>
+        <p>Gana</p>
+        <p>Clima: Tropical.</p>
+        <p>População: Aproximadamente 34 milhões de habitantes.</p>
+        <p>Altitude: Média de 190 metros.</p>
+        <p>Vegetação predominante: Savanas e florestas tropicais.</p>
+        <button id="fecharGhana">Fechar</button>
+    </dialog>
+
+    <dialog id="Senegalmodal" class="modal">
+        <h2>Senegal</h2>
+        <p>Senegal</p>
+        <p>Clima: Semiárido tropical.</p>
+        <p>População: Cerca de 18 milhões de habitantes.</p>
+        <p>Altitude: Média de 69 metros.</p>
+        <p>Vegetação predominante: Savanas secas e estepes.</p>
+        <button id="fecharSenegal">Fechar</button>
+    </dialog>
+
+   <script>
+
+        function configurarModal(abrirId, modalId, fecharId){
+
+            const abrir = document.getElementById(abrirId);
+            const modal = document.getElementById(modalId);
+            const fechar = document.getElementById(fecharId);
+
+            abrir.addEventListener('click', function(e){
+                e.preventDefault();
+                modal.showModal();
+            });
+
+            fechar.addEventListener('click', function(){
+                modal.close();
+            });
+
+        }
+
+        configurarModal('abrirNigeria', 'nigeriamodal', 'fecharNigeria');
+        configurarModal('abrirGabon', 'gabonmodal', 'fecharGabon');
+        configurarModal('abrirGhana', 'ghanamodal', 'fecharGhana');
+        configurarModal('abrirSenegal', 'Senegalmodal', 'fecharSenegal');
+
+    </script>
+    <script>
+    imageMapResize();
+    </script>
+    
+</body>
+</html>

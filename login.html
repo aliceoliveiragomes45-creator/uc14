@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login Neon</title>
+
+<!-- ICONES -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background: linear-gradient(
+        -45deg,
+        #927d05,
+        #be0a0a,
+        #510258,
+        #3d0066
+    );
+
+    background-size: 400% 400%;
+
+    animation: gradientBG 10s ease infinite;
+
+    overflow:hidden;
+}
+
+/* ANIMAÇÃO */
+
+@keyframes gradientBG {
+
+    0%{
+        background-position: 0% 50%;
+    }
+
+    50%{
+        background-position: 100% 50%;
+    }
+
+    100%{
+        background-position: 0% 50%;
+    }
+
+}
+
+/* CARD PRINCIPAL */
+
+.container{
+    width:900px;
+    height:500px;
+backdrop-filter: blur(10px);
+    display:flex;
+
+    border-radius:30px;
+    overflow:hidden;
+
+    box-shadow:
+    0 0 30px rgba(255,0,255,0.5),
+    0 0 60px rgba(77, 2, 2, 0.3);
+}
+
+/* LADO ESQUERDO */
+
+.left{
+    width:50%;
+    background:linear-gradient(
+    180deg,
+    #ac5106,
+    #9b5b08
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    position:relative;
+}
+
+.circle{
+    position:absolute;
+
+    width:280px;
+    height:280px;
+
+    border:2px solid rgba(255,255,255,0.15);
+    border-radius:50%;
+}
+.right h1{
+    color:white;
+    font-size:48px;
+    line-height:52px;
+    margin-bottom:15px;
+    margin-top: 10px;
+}
+
+.icons{
+    position:relative;
+    width:250px;
+    height:250px;
+}
+
+.user-icon{
+    position:absolute;
+    top:10px;
+    left:45px;
+
+    font-size:160px;
+    color:#4b2a72;
+}
+
+.key-icon{
+    position:absolute;
+    bottom:20px;
+    left:100px;
+
+    font-size:100px;
+    color:#ffd23f;
+
+    transform:rotate(-45deg);
+
+    text-shadow:0 0 15px rgba(255,255,255,0.2);
+}
+/* LADO DIREITO */
+
+.right{
+    width:50%;
+    background:#4a0068;
+    padding:60px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.right h1{
+    color:white;
+    font-size:55px;
+    line-height:60px;
+    margin-bottom:10px;
+}
+
+.right p{
+    color:#d9b5ff;
+    margin-bottom:35px;
+}
+
+/* INPUTS */
+
+.input-box{
+    margin-bottom:25px;
+}
+
+.input-box input{
+    width:100%;
+    padding:18px 25px;
+
+    border-radius:40px;
+    border:2px solid #ff35ff;
+
+    background:transparent;
+
+    outline:none;
+
+    color:white;
+    font-size:18px;
+
+    transition:0.3s;
+
+    box-shadow:0 0 10px rgba(255,0,255,0.2);
+}
+
+.input-box input:focus{
+    box-shadow:
+    0 0 15px #ff35ff,
+    0 0 25px #ff35ff;
+
+}
+
+.input-box input::placeholder{
+    color:#ddb8ff;
+}
+
+/* FORGOT */
+
+.forgot{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.forgot a{
+    color:#ff78ff;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.forgot a:hover{
+    color:white;
+}
+
+/* BOTAO */
+.btn{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.btn button{
+    width:200px;
+    height:65px;
+
+    border:none;
+    border-radius:50px;
+
+    background:linear-gradient(
+    90deg,
+    #ff006a,
+    #ff2da0
+    );
+
+    color:white;
+
+    font-size:40px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    box-shadow:
+    0 0 20px rgba(255,0,100,0.5);
+}
+/* RESPONSIVO */
+
+@media(max-width:950px){
+
+    .container{
+        width:90%;
+        height:auto;
+        flex-direction:column;
+    }
+
+    .left,
+    .right{
+        width:100%;
+    }
+
+    .left{
+        height:320px;
+    }
+
+    .right{
+        padding:40px 25px;
+    }
+
+    .right h1{
+        font-size:42px;
+        line-height:45px;
+    }
+
+    .btn button{
+        width:100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ESQUERDA -->
+
+    <div class="left">
+
+        <div class="circle"></div>
+
+        <div class="icons">
+            <i class="fa-solid fa-user user-icon"></i>
+            <i class="fa-solid fa-key key-icon"></i>
+        </div>
+
+    </div>
+
+    <!-- DIREITA -->
+
+    <div class="right">
+
+        <h1>Bem-vindo de volta!</h1>
+
+        <p>Acesse sua conta para continuar</p>
+
+        <div class="input-box">
+            <input type="text" placeholder="Username">
+        </div>
+
+        <div class="input-box">
+            <input type="password" placeholder="Password">
+        </div>
+
+        <div class="forgot">
+            <a href="#">Forgot Password?</a>
+        </div>
+
+        <div class="btn">
+        
+            <button onclick="window.location.href='brasil.html'">Login</button>
+        </div>
+
+    </div>
+
+</div>
+<script src="login.js"></script>
+
+</body>
+</html>

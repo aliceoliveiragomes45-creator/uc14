@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLIMAPP</title>
+    <link rel="stylesheet" href="styleeua.css">
+ <script src="https://cdn.jsdelivr.net/npm/image-map-resizer@1.0.10/js/imageMapResizer.min.js"></script>
+
+<script>
+    window.onload = function () {
+        imageMapResize();
+    };
+</script>
+</head>
+<script src="eua.html"></script>
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <h1>CLIMAPP</h1>
+            <p>Monitoramento Climático e jornalístico</p>
+        </div>
+        <nav class="menu">
+            <h3>MAPAS</h3>
+            <a href="brasil.html" >
+                BR Brasil
+            </a>
+            <a href="austria.html">
+                 Austria
+            </a>
+            <a href="canada.html">
+                CA Canada
+            </a>
+            <a href="eua.html">
+                EUA Estados Unidos
+            </a>
+            <a href="japao.html">
+                JP Japão
+            </a>
+            <a href="africa.html">
+                Africa
+            </a>
+        </nav>
+    </aside>
+
+    <main class="container">
+        <header class="hero">
+            <div class="hero-text">
+                <span class="tag">
+                    CLIMA - POLÍTICA
+                </span>
+                <h2>
+                    Mapa dos Estados Unidos
+                </h2>
+            </div>
+        </header>
+        <section class="mapa-card">
+            <div class="mapa-header">
+                <h3>Mapa Interativo</h3>
+                <span>Selecione um estado</span>
+            </div>
+            <div class="mapa-wrapper">
+                <img
+                src="eua.svg"
+                alt="Mapa dos Estados Unidos"
+                usemap="#Kansas"
+                class="mapa"
+                >
+            </div>
+            <map name="Kansas">
+        <area shape="poly" coords="785,523,776,627,986,630,984,558,974,539,975,529,968,526,783,517" 
+        href="#" 
+        alt="Estado De Kansas"
+        id="abrirKansas"/>
+
+         <area shape="poly" coords="579,605,439,582,431,614,415,608,410,644,417,677,388,734,501,801,550,807,577,608"
+        href="#" 
+        alt="Estado do Arizona"
+        id="abrirArizona"/>
+
+         <area shape="poly" coords="570,316,544,450,733,475,742,335,566,311"
+        href="#" 
+        alt="Estado De Wyoming"
+        id="abrirWyoming"/>
+
+         <area shape="poly" coords="474,404,442,576,579,607,603,459,544,450,549,416"
+        href="#" 
+        alt="Estado De Utah"
+        id="abrirUtah"/>
+     
+ </map>
+        </section>
+    </main>
+
+
+        <dialog id="kansasmodal" class="modal">
+            <h2>Estado de Kansas</h2>
+            <p>Kansas</p>
+        <p>Clima: Continental temperado.</p>
+        <p>População: Cerca de 3 milhões de habitantes.</p>
+        <p>Altitude: Entre 600 e 1.200 metros.</p>
+        <p>Vegetação predominante: Grandes pradarias.</p>
+        <button id="fecharKansas">Fechar</button>
+        </dialog>
+
+        <dialog id="arizonamodal" class="modal">
+        <h2>Arizona</h2>
+        <p>Arizona</p>
+        <p>Clima: Desértico e semiárido.</p>
+        <p>População: Aproximadamente 7,5 milhões de habitantes.</p>
+        <p>Altitude: Média de 1.200 metros.</p>
+        <p>Vegetação predominante: Desertos, cactos e vegetação xerófila.</p>
+        <button id="fecharArizona">Fechar</button>
+    </dialog>
+
+    <dialog id="wyomingmodal" class="modal">
+        <h2>Wyoming</h2>
+        <p>Wyoming</p>
+        <p>Clima: Semiárido continental.</p>
+        <p>População: Aproximadamente 590 mil habitantes.</p>
+        <p>Popula>Altitude: Média próxima de 2.000 metros.</p>
+        <p>Vegetação predominante: Pradarias e arbustos resistentes ao clima seco.</p>
+        <button id="fecharWyoming">Fechar</button>
+    </dialog>
+
+    <dialog id="utahmodal" class="modal">
+        <h2>Utah</h2>
+        <p>Utah</p>
+        <p>Clima: Semiárido e continental.</p>
+        <p>População: Cerca de 3,5 milhões de habitantes.</p>
+        <p>Altitude: Aproximadamente 1.800 metros.</p>
+        <p>Vegetação predominante: Desertos, arbustos e vegetação adaptada à seca.</p>
+        <button id="fecharUtah">Fechar</button>
+    </dialog>
+
+   <script>
+
+        function configurarModal(abrirId, modalId, fecharId){
+
+            const abrir = document.getElementById(abrirId);
+            const modal = document.getElementById(modalId);
+            const fechar = document.getElementById(fecharId);
+
+            abrir.addEventListener('click', function(e){
+                e.preventDefault();
+                modal.showModal();
+            });
+
+            fechar.addEventListener('click', function(){
+                modal.close();
+            });
+
+        }
+
+        configurarModal('abrirKansas', 'kansasmodal', 'fecharKansas');
+        configurarModal('abrirArizona', 'arizonamodal', 'fecharArizona');
+        configurarModal('abrirWyoming', 'wyomingmodal', 'fecharWyoming');
+        configurarModal('abrirUtah', 'utahmodal', 'fecharUtah');
+
+    </script>
+    <script>
+    imageMapResize();
+    </script>
+    
+</body>
+</html>

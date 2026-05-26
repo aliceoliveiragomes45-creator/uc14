@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLIMAPP</title>
+    <link rel="stylesheet" href="styleaustria.css">
+<script src="https://cdn.jsdelivr.net/npm/image-map-resizer@1.0.10/js/imageMapResizer.min.js"></script>
+
+<script>
+    window.onload = function () {
+        imageMapResize();
+    };
+</script>
+</head>
+<script src="austria.html"></script>
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <h1>CLIMAPP</h1>
+            <p>Monitoramento Climático e jornalístico</p>
+        </div>
+        <nav class="menu">
+            <h3>MAPAS</h3>
+            <a href="brasil.html">
+                BR Brasil
+            </a>
+            <a href="austria.html">
+                Austria
+            </a>
+            <a href="canada.html">
+                CA Canada
+            </a>
+            <a href="eua.html">
+                EUA Estados Unidos
+            </a>
+            <a href="japao.html">
+                JP Japão
+            </a>
+            <a href="africa.html">
+                Africa
+            </a>
+        </nav>
+    </aside>
+
+    <main class="container">
+        <header class="hero">
+            <div class="hero-text">
+                <span class="tag">
+                    CLIMA - POLÍTICA
+                </span>
+                <h2>
+                    Mapa da Austria
+                </h2>
+            </div>
+        </header>
+        <section class="mapa-card">
+            <div class="mapa-header">
+                <h3>Mapa Interativo</h3>
+                <span>Selecione um estado</span>
+            </div>
+            <div class="mapa-wrapper">
+                <img
+                src="austria.svg"
+                alt="Mapa da autria"
+                usemap="#tyrol"
+                class="mapa"
+                >
+            </div>
+            <map name="tyrol">
+        <area shape="poly" coords="180,499,123,652,272,672,276,633,436,607,431,551,488,542,524,510,508,476,454,456,448,485,358,487,254,537,177,494,176,496,179,503" 
+        href="#" 
+        alt="Estado De Tyrol"
+        id="abrirTyrol"/>
+
+         <area shape="poly" coords="518,597,564,677,531,681,521,703,818,760,892,699,866,616,748,612,710,640,623,604,597,618,524,593"
+        href="#" 
+        alt="Estado de Carinthia"
+        id="abrirCarinthia"/>
+
+         <area shape="poly" coords="734,474,837,445,939,433,1062,522,1042,532,1037,695,900,704,868,613,759,607,701,641,695,633,720,583,693,553,683,558,660,511,701,460"
+        href="#" 
+        alt="Estado De Styria"
+        id="abrirStyria"/>
+
+         <area shape="poly" coords="439,599,433,557,522,511,506,477,538,471,568,520,583,462,550,389,632,391,659,532,720,584,693,631,447,598"
+        href="#" 
+        alt="Estado De Salzburg"
+        id="abrirSalzburg"/>
+     
+ </map>
+        </section>
+    </main>
+
+
+        <dialog id="tyrolmodal" class="modal">
+            <h2>Estado de Tyrol</h2>
+            <p>Tyrol</p>
+            <p>Clima: Alpino, com invernos rigorosos e verões amenos.</p>
+            <p>População: Aproximadamente 770 mil habitantes.</p>
+            <p>Altitude: Entre 600 e mais de 3.000 metros nos Alpes.</p>
+            <p>Vegetação predominante: Florestas de coníferas e vegetação alpina.</p>
+        <button id="fecharTyrol">Fechar</button>
+        </dialog>
+
+        <dialog id="carinthiamodal" class="modal">
+        <h2>Carinthia</h2>
+        <p>Carinthia</p>
+    <p>Clima: Temperado alpino com influência mediterrânea em algumas áreas.</p>
+    <p>População: Aproximadamente 570 mil habitantes.</p>
+    <p>Altitude: Entre 500 e 3.000 metros.</p>
+    <p>Vegetação predominante: Coníferas, florestas mistas e campos alpinos.</p>
+        <button id="fecharCarinthia">Fechar</button>
+    </dialog>
+
+    <dialog id="styriamodal" class="modal">
+        <h2>Styria</h2>
+        <p>Styria</p>
+        <p>Clima: Temperado continental.</p>
+        <p>População: Cerca de 1,25 milhão de habitantes.</p>
+        <p>Altitude: Entre 200 e 2.700 metros.</p>
+        <p>Vegetação predominante: Florestas mistas e áreas agrícolas.</p>
+        <button id="fecharStyria">Fechar</button>
+    </dialog>
+
+    <dialog id="salzburgmodal" class="modal">
+        <h2>Salzburg</h2>
+        <p>Salzburg</p>
+        <p>Clima: Temperado alpino, frio no inverno e agradável no verão.</p>
+        <p>População: Cerca de 570 mil habitantes.</p>
+        <p>Altitude: Entre 400 e 3.500 metros.</p>
+        <p>Vegetação predominante: Florestas alpinas e pastagens montanhosas.</p>
+        <button id="fecharSalzburg">Fechar</button>
+    </dialog>
+
+   <script>
+
+        function configurarModal(abrirId, modalId, fecharId){
+
+            const abrir = document.getElementById(abrirId);
+            const modal = document.getElementById(modalId);
+            const fechar = document.getElementById(fecharId);
+
+            abrir.addEventListener('click', function(e){
+                e.preventDefault();
+                modal.showModal();
+            });
+
+            fechar.addEventListener('click', function(){
+                modal.close();
+            });
+
+        }
+
+        configurarModal('abrirTyrol', 'tyrolmodal', 'fecharTyrol');
+        configurarModal('abrirCarinthia', 'carinthiamodal', 'fecharCarinthia');
+        configurarModal('abrirStyria', 'styriamodal', 'fecharStyria');
+        configurarModal('abrirSalzburg', 'salzburgmodal', 'fecharSalzburg');
+
+    </script>
+    <script>
+    imageMapResize();
+    </script>
+    
+</body>
+</html>

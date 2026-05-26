@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLIMAPP</title>
+    <link rel="stylesheet" href="stylebrasil.css">
+</head>
+<script src="https://cdn.jsdelivr.net/npm/image-map-resizer@1.0.10/js/imageMapResizer.min.js"></script>
+
+<script>
+    window.onload = function () {
+        imageMapResize();
+    };
+</script>
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <h1>CLIMAPP</h1>
+            <p>Monitoramento Climático e jornalístico</p>
+        </div>
+        <nav class="menu">
+            <h3>MAPAS</h3>
+            <a href="brasil.html">
+                BR Brasil
+            </a>
+            <a href="austria.html">
+                 Austria
+            </a>
+            <a href="canada.html">
+                CA Canada
+            </a>
+            <a href="eua.html">
+                EUA Estados Unidos
+            </a>
+            <a href="japao.html">
+                JP Japão
+            </a>
+            <a href="africa.html">
+                Africa
+            </a>
+        </nav>
+    </aside>
+
+    <main class="container">
+        <header class="hero">
+            <div class="hero-text">
+                <span class="tag">
+                    CLIMA - POLÍTICA
+                </span>
+                <h2>
+                    Mapa do Brasil
+                </h2>
+            </div>
+        </header>
+        <section class="mapa-card">
+            <div class="mapa-header">
+                <h3>Mapa Interativo</h3>
+                <span>Selecione um estado</span>
+            </div>
+            <div class="mapa-wrapper">
+                <img
+                src="brasil.svg"
+                alt="Mapa do Brasil"
+                usemap="#mg"
+                class="mapa"
+                >
+            </div>
+            <map name="mg">
+        <area shape="poly" coords="439,458,423,415,395,416,371,412,369,403,400,389,426,385,423,371,431,351,441,331,457,338,473,324,485,331,502,337,524,352,540,358,534,386,518,390,521,398,516,422,506,431,495,446,487,451,439,460" 
+        href="#" 
+        alt="Estado De Minas Gerais"
+        id="abrirMinas"/>
+
+         <area shape="poly" coords="341,452,356,436,373,414,399,421,422,416,427,437,435,439,433,451,436,464,461,455,469,460,452,472,438,477,408,497,394,487,387,461,341,451"
+        href="#" 
+        alt="Estado De São Paulo"
+        id="abrirSaopaulo"/>
+
+         <area shape="poly" coords="13,219,9,223,26,248,24,253,38,254,38,263,54,261,62,250,64,277,75,275,97,275,105,267,124,253,67,231,13,219"
+        href="#" 
+        alt="Estado Do Acre"
+        id="abrirAcre"/>
+
+         <area shape="poly" coords="123,254,130,247,153,247,154,236,164,238,178,221,205,237,209,270,229,272,231,291,221,312,199,309,197,304,182,297,163,295,148,282,147,275,147,252,125,253"
+        href="#" 
+        alt="Estado De Rondônia"
+        id="abrirRondônia"/>
+     
+ </map>
+        </section>
+    </main>
+
+
+        <dialog id="minasmodal" class="modal">
+            <h2>Estado de Minas Gerais</h2>
+            <p>Minas Gerais</p>
+            <p>Clima: Tropical de altitude, com verões quentes e chuvosos e invernos mais secos e amenos.
+                Em áreas montanhosas as temperaturas podem ser mais baixas.</p>
+            <p>População: Aproximadamente 21 milhões de habitantes.</p>
+            <p>Altitude: Média entre 500 e 1.200 metros. Regiões serranas ultrapassam 2.000 metros.</p>
+            <p>Vegetação predominante: Cerrado e Mata Atlântica, além de áreas de campos rupestres</p>
+        <button id="fecharMinas">Fechar</button>
+        </dialog>
+
+        <dialog id="spmodal" class="modal">
+        <h2>São Paulo</h2>
+        <p>São Paulo</p>
+        <p>Clima: Tropical e subtropical úmido. O litoral é mais úmido, enquanto
+             o interior apresenta temperaturas mais elevadas.</p>
+        <p>População: Cerca de 46 milhões de habitantes.</p>
+        <p>Altitude: Média de 300 a 900 metros.</p>
+        <p>Vegetação predominante: Mata Atlântica, com áreas de Cerrado no interior.</p>
+        <button id="fecharSaopaulo">Fechar</button>
+    </dialog>
+
+    <dialog id="acremodal" class="modal">
+        <h2>Acre</h2>
+        <p>Acre</p>
+        <p>Clima: Equatorial quente e úmido, com chuvas frequentes.</p>
+        <p>População: Cerca de 900 mil habitantes.</p>
+        <p>Altitude: Média de 150 a 300 metros.</p>
+        <p>Vegetação predominante: Floresta Amazônica tropical.</p>
+        <button id="fecharAcre">Fechar</button>
+    </dialog>
+
+    <dialog id="rondoniamodal" class="modal">
+        <h2>Rondônia</h2>
+        <p>Rondônia</p>
+        <p>Clima: Equatorial úmido, quente durante quase todo o ano e com alto índice de chuvas.</p>
+        <p>População: Aproximadamente 1,8 milhão de habitantes.</p>
+        <p>Altitude: Entre 100 e 600 metros.</p>
+        <p>Vegetação predominante: Floresta Amazônica densa e úmida.</p>
+        <button id="fecharRondonia">Fechar</button>
+    </dialog>
+
+   <script>
+
+        function configurarModal(abrirId, modalId, fecharId){
+
+            const abrir = document.getElementById(abrirId);
+            const modal = document.getElementById(modalId);
+            const fechar = document.getElementById(fecharId);
+
+            abrir.addEventListener('click', function(e){
+                e.preventDefault();
+                modal.showModal();
+            });
+
+            fechar.addEventListener('click', function(){
+                modal.close();
+            });
+
+        }
+
+        configurarModal('abrirMinas', 'minasmodal', 'fecharMinas');
+        configurarModal('abrirSaopaulo', 'spmodal', 'fecharSaopaulo');
+        configurarModal('abrirAcre', 'acremodal', 'fecharAcre');
+        configurarModal('abrirRondônia', 'rondoniamodal', 'fecharRondonia');
+
+    </script>
+    <script>
+    imageMapResize();
+    </script>
+    
+</body>
+</html>

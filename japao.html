@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLIMAPP</title>
+    <link rel="stylesheet" href="stylejapao.css">
+    <script src="https://cdn.jsdelivr.net/npm/image-map-resizer@1.0.10/js/imageMapResizer.min.js"></script>
+
+<script>
+    window.onload = function () {
+        imageMapResize();
+    };
+</script>
+</head>
+<script src="japao.html"></script>
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <h1>CLIMAPP</h1>
+            <p>Monitoramento Climático e jornalístico</p>
+        </div>
+        <nav class="menu">
+            <h3>MAPAS</h3>
+            <a href="brasil.html" >
+                BR Brasil
+            </a>
+            <a href="austria.html">
+                 Austria
+            </a>
+            <a href="canada.html">
+                CA Canada
+            </a>
+            <a href="eua.html">
+                EUA Estados Unidos
+            </a>
+            <a href="japao.html">
+                JP Japão
+            </a>
+            <a href="africa.html">
+                Africa
+            </a>
+        </nav>
+    </aside>
+
+    <main class="container">
+        <header class="hero">
+            <div class="hero-text">
+                <span class="tag">
+                    CLIMA - POLÍTICA
+                </span>
+                <h2>
+                    Mapa do Japão
+                </h2>
+            </div>
+        </header>
+        <section class="mapa-card">
+            <div class="mapa-header">
+                <h3>Mapa Interativo</h3>
+                <span>Selecione um estado</span>
+            </div>
+            <div class="mapa-wrapper">
+                <img
+                src="japão.svg"
+                alt="Mapa do Japão"
+                usemap="#Kansai"
+                class="mapa"
+                >
+            </div>
+            <map name="#Kansai">
+        <area shape="poly" coords="249,809,245,859,306,867,287,905,324,926,383,867,361,850,368,830,337,788,295,809,256,801" 
+        href="#" 
+        alt="Estado De Kansai"
+        id="abrirKansai"/>
+
+         <area shape="poly" coords="474,803,440,727,510,679,552,695,560,765,529,818"
+        href="#" 
+        alt="Estado de Kantõ"
+        id="abrirKanto"/>
+
+         <area shape="poly" coords="139,948,170,990,269,912,236,876"
+        href="#" 
+        alt="Estado De Shikoku"
+        id="abrirShikoku"/>
+
+         <area shape="poly" coords="76,895,180,809,246,809,240,866,148,894,138,928,73,914"
+        href="#" 
+        alt="Estado De Chugoku"
+        id="abrirChugoku"/>
+     
+ </map>
+        </section>
+    </main>
+
+
+        <dialog id="kansaimodal" class="modal">
+            <h2>Estado de Kansai</h2>
+            <p>Kansai</p>
+        <p>Clima: Temperado úmido.</p>
+        <p>População: Cerca de 22 milhões de habitantes.</p>
+        <p>Altitude: Entre 20 e 800 metros.</p>
+        <p>Vegetação predominante: Florestas temperadas e áreas montanhosas.</p>
+        <button id="fecharKansai">Fechar</button>
+        </dialog>
+
+        <dialog id="kantomodal" class="modal">
+        <h2>Kantõ</h2>
+        <p>Kantō</p>
+        <p>Clima: Temperado úmido, com verões quentes.</p>
+        <p>População: Aproximadamente 43 milhões de habitantes.</p>
+        <p>Altitude: Entre 40 e 500 metros.</p>
+        <p>Vegetação predominante: Florestas temperadas.</p>
+        <button id="fecharKanto">Fechar</button>
+    </dialog>
+
+    <dialog id="shikokumodal" class="modal">
+        <h2>Shikoku</h2>
+        <p>Shikoku</p>
+        <p>Clima: Subtropical úmido.</p>
+        <p>População: Aproximadamente 3,7 milhões de habitantes.</p>
+        <p>Altitude: Entre 200 e 1.900 metros.</p>
+        <p>Vegetação predominante: Florestas montanhosas subtropicais.</p>
+        <button id="fecharShikoku">Fechar</button>
+    </dialog>
+
+    <dialog id="chugokumodal" class="modal">
+        <h2>Chūgoku</h2>
+        <p>Chūgoku</p>
+        <p>Clima: Temperado.</p>
+        <p>População: Cerca de 7,5 milhões de habitantes.</p>
+        <p>Altitude: Entre 50 e 1.300 metros.</p>
+        Vegetação predominante: Florestas temperadas e áreas agrícolas.</p>
+        <button id="fecharChugoku">Fechar</button>
+    </dialog>
+
+   <script>
+
+        function configurarModal(abrirId, modalId, fecharId){
+
+            const abrir = document.getElementById(abrirId);
+            const modal = document.getElementById(modalId);
+            const fechar = document.getElementById(fecharId);
+
+            abrir.addEventListener('click', function(e){
+                e.preventDefault();
+                modal.showModal();
+            });
+
+            fechar.addEventListener('click', function(){
+                modal.close();
+            });
+
+        }
+
+        configurarModal('abrirKansai', 'kansaimodal', 'fecharKansai');
+        configurarModal('abrirKanto', 'kantomodal', 'fecharKanto');
+        configurarModal('abrirShikoku', 'shikokumodal', 'fecharShikoku');
+        configurarModal('abrirChugoku', 'chugokumodal', 'fecharChugoku');
+
+    </script>
+    <script>
+    imageMapResize();
+    </script>
+    
+</body>
+</html>
